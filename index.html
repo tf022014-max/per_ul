@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Персональный ЭКО-улей — Башкирский мёд без вощины и антибиотиков | Сезон 2027</title>
+  <style>
+    :root {
+      --green-dark: #163828;
+      --green-main: #1F4E37;
+      --green-soft: #E9F4EC;
+      --green-mint: #D4EBD9;
+      --honey: #D97706;
+      --honey-bright: #F59E0B;
+      --honey-pale: #FFF8E6;
+      --cream: #FCFBF7;
+      --white: #FFFFFF;
+      --ink: #1C2420;
+      --muted: #57655D;
+      --border: #E2E6DF;
+      --shadow-sm: 0 4px 14px rgba(22, 56, 40, 0.06);
+      --shadow-md: 0 12px 32px rgba(22, 56, 40, 0.10);
+      --shadow-lg: 0 20px 50px rgba(22, 56, 40, 0.15);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(252, 251, 247, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 70px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--green-dark);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--honey); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .2s, background .2s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #E2870D, #C96A04);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.28);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #EB9316, #D97706);
+      box-shadow: 0 10px 24px rgba(217, 119, 6, 0.36);
+    }
+    .btn-outline {
+      background: var(--white);
+      color: var(--green-dark);
+      border: 1.5px solid var(--green-main);
+    }
+    .btn-outline:hover {
+      background: var(--green-soft);
+    }
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 46px 0 64px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.12), transparent 45%),
+        radial-gradient(circle at 12% 70%, rgba(31, 78, 55, 0.08), transparent 45%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 42px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--honey-pale);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      color: #9A4E02;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .pill-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #D97706;
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.2);
+    }
+    h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.16;
+      color: var(--green-dark);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+    h1 span.accent {
+      color: #B45D04;
+    }
+    .hero-lead {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 600px;
+    }
+    .hero-bullets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 16px;
+      margin-bottom: 28px;
+    }
+    .hb-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .hb-check {
+      width: 20px; height: 20px; border-radius: 6px;
+      background: var(--green-soft);
+      color: var(--green-main);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 12px;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .hero-trust {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* INTERACTIVE HIVE CARD IN HERO */
+    .hive-preview-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .hpc-badge {
+      position: absolute;
+      top: -12px;
+      right: 22px;
+      background: var(--green-dark);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .hpc-visual {
+      background: linear-gradient(180deg, #EAF5EC 0%, #F7FBF8 65%, #DFEEE3 100%);
+      border-radius: 16px;
+      padding: 18px 16px 12px;
+      text-align: center;
+      border: 1px solid #D7E8DB;
+      margin-bottom: 16px;
+    }
+    .nameplate-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .nameplate-input-wrap label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .nameplate-input-wrap input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #CFD8D1;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--green-dark);
+      outline: none;
+      transition: border-color .2s;
+    }
+    .nameplate-input-wrap input:focus {
+      border-color: var(--honey);
+    }
+    .hpc-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .hpc-meta div strong {
+      display: block;
+      font-size: 15px;
+      color: var(--green-dark);
+    }
+    .hpc-meta div span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* SECTIONS GENERAL */
+    section { padding: 68px 0; }
+    .sec-head {
+      max-width: 740px;
+      margin-bottom: 36px;
+    }
+    .sec-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--honey);
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(24px, 2.8vw, 34px);
+      line-height: 1.22;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+    .sec-sub {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* PROBLEM CARDS */
+    .bg-soft { background: #F4F6F1; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      display: grid; place-items: center;
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
+    .ic-red { background: #FEE2E2; color: #B91C1C; }
+    .ic-green { background: var(--green-soft); color: var(--green-main); }
+    .ic-honey { background: var(--honey-pale); color: #B45D04; }
+    .card h3 {
+      font-size: 18px;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* TWO SIGNATURE FORMATS + STANDARD */
+    .formats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .format-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFFDF6 100%);
+      border: 2px solid rgba(217, 119, 6, 0.35);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .format-badge {
+      display: inline-block;
+      background: var(--honey-pale);
+      color: #9A4E02;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .format-card h3 {
+      font-size: 20px;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+    .format-card p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .format-list {
+      list-style: none;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .format-list li {
+      margin-bottom: 4px;
+      padding-left: 16px;
+      position: relative;
+    }
+    .format-list li::before {
+      content: "✓";
+      position: absolute; left: 0;
+      color: var(--green-main);
+      font-weight: 700;
+    }
+
+    /* STEPS TIMELINE */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      position: relative;
+    }
+    .step-num {
+      display: inline-block;
+      background: var(--green-dark);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .step-card h3 { font-size: 16.5px; margin-bottom: 8px; color: var(--green-dark); }
+    .step-card p { font-size: 14px; color: var(--muted); }
+
+    /* ONLINE TELEMETRY DASHBOARD */
+    .iot-section {
+      background: var(--green-dark);
+      color: #fff;
+    }
+    .iot-section h2 { color: #fff; }
+    .iot-section .sec-sub { color: #C4DDD0; }
+    .iot-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .iot-panel {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .cam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(239, 68, 68, 0.2);
+      color: #FCA5A5;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #EF4444;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .cam-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .cam-tab {
+      background: rgba(255,255,255,0.08);
+      color: #D8F3DC;
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .cam-tab.active {
+      background: var(--honey);
+      color: #fff;
+      border-color: var(--honey);
+      font-weight: 600;
+    }
+    .weight-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .ws-box {
+      background: rgba(0,0,0,0.22);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .ws-box strong { display: block; font-size: 18px; color: #FCD34D; }
+    .ws-box span { font-size: 11.5px; color: #C4DDD0; }
+
+    /* PRICING */
+    .pricing-toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .toggle-pill {
+      display: inline-flex;
+      background: #E7ECE5;
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: var(--white);
+      color: var(--green-dark);
+      box-shadow: var(--shadow-sm);
+    }
+    .price-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .price-card.featured {
+      border: 2.5px solid var(--honey);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+    .popular-tag {
+      position: absolute;
+      top: -13px; left: 24px;
+      background: var(--honey);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .price-val {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin: 10px 0 4px;
+    }
+    .price-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .price-features {
+      list-style: none;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+    .price-features li {
+      padding: 7px 0;
+      border-bottom: 1px dashed #ECEFE9;
+      padding-left: 20px;
+      position: relative;
+    }
+    .price-features li::before {
+      content: "✓";
+      position: absolute; left: 0;
+      color: var(--green-main);
+      font-weight: 700;
+    }
+
+    /* GUARANTEE BANNER */
+    .guarantee-box {
+      background: linear-gradient(135deg, #FFF9EC 0%, #FFFFFF 100%);
+      border: 2px solid #F3D18A;
+      border-radius: 22px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hive-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .hd {
+      width: 58px; height: 58px;
+      border-radius: 14px;
+      display: grid; place-items: center;
+      font-size: 12px; font-weight: 700;
+      text-align: center;
+    }
+    .hd-client { background: var(--green-soft); color: var(--green-dark); border: 1.5px solid #95D5B2; }
+    .hd-reserve { background: var(--honey-pale); color: #9A4E02; border: 2px dashed var(--honey); }
+
+    /* ABOUT KFH */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .kfh-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .ks-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .ks-item strong { display: block; font-size: 22px; color: var(--green-dark); }
+    .ks-item span { font-size: 13px; color: var(--muted); }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 12px; max-width: 880px; }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 22px;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--green-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-q span.plus {
+      font-size: 20px;
+      color: var(--honey);
+      transition: transform .2s;
+    }
+    .faq-item.open .faq-q span.plus { transform: rotate(45deg); }
+    .faq-a {
+      display: none;
+      padding: 0 22px 18px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* FOOTER */
+    footer {
+      background: var(--green-dark);
+      color: #D8F3DC;
+      padding: 42px 0;
+      font-size: 13.5px;
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 36, 25, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      z-index: 200;
+      padding: 12px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 480px;
+      width: 100%;
+      max-height: calc(100vh - 24px);
+      overflow-y: auto;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      margin: auto;
+    }
+    .modal-close {
+      position: absolute; top: 12px; right: 14px;
+      background: none; border: none; font-size: 24px; color: var(--muted); cursor: pointer;
+    }
+    .form-field { margin-bottom: 10px; }
+    .form-field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: var(--green-dark); }
+    .form-field input, .form-field select {
+      width: 100%; padding: 9px 11px;
+      border: 1.5px solid var(--border); border-radius: 10px; font-size: 14px;
+    }
+    .success-banner {
+      display: none;
+      background: var(--green-soft);
+      border: 1px solid #95D5B2;
+      color: var(--green-dark);
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      nav { display: none; }
+      .hero-grid, .formats-grid, .iot-grid, .guarantee-box, .about-grid { grid-template-columns: 1fr; }
+      .grid-3, .steps-grid { grid-template-columns: 1fr; }
+      .hero-bullets { grid-template-columns: 1fr; }
+      .format-card { grid-template-columns: 1fr; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <div class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L20 6.5V17.5L12 22L4 17.5V6.5L12 2Z" stroke="#FCD34D" stroke-width="2" fill="rgba(252,211,77,0.18)"/>
+            <circle cx="12" cy="12" r="3" fill="#FCD34D"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>ПЕРСОНАЛЬНЫЙ ЭКО-УЛЕЙ</strong>
+          <span>Пасека КФХ • Республика Башкортостан</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#formats">Соты и давленный мёд</a>
+        <a href="#how">Как работает</a>
+        <a href="#online">Онлайн-пасека</a>
+        <a href="#pricing">Тарифы 2027</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <button class="btn btn-primary btn-sm" onclick="openModal('Персональный ЭКО-улей (36 000 ₽)')">Забронировать улей</button>
+    </div>
+  </header>
+
+  <!-- HERO (ЭКРАН 1) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          Первая волна на весну 2027 • Всего 30 ульев • Бронь до 15 апреля
+        </div>
+        <h1>
+          Свой <span class="accent">ЭКО-улей</span> в Башкирии: сотовый мёд в вакууме и давленный мёд <span class="accent">без вощины и антибиотиков</span>
+        </h1>
+        <p class="hero-lead">
+          Именной улей на нашей стационарной пасеке 1,2 Га в Башкортостане. Вы наблюдаете за жизнью семьи онлайн по видео и графикам привеса, а осенью забираете 100% чистый урожай в именной упаковке.
+        </p>
+
+        <div class="hero-bullets">
+          <div class="hb-item"><span class="hb-check">✓</span>Строго без искусственной вощины — соты строят сами пчёлы</div>
+          <div class="hb-item"><span class="hb-check">✓</span>Сотовый мёд в вакуумной упаковке + живой давленный мёд</div>
+          <div class="hb-item"><span class="hb-check">✓</span>0% антибиотиков — уход только муравьиной кислотой и эфирами</div>
+          <div class="hb-item"><span class="hb-check">✓</span>Страховой резерв +25% ульев — гарантия урожая в любой год</div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-primary">Выбрать свой улей на 2027 год</a>
+          <button class="btn btn-outline" onclick="openModal('Подарочный сертификат — Персональный ЭКО-улей')">Оформить в подарок</button>
+        </div>
+        <div class="hero-trust">
+          Официально через КФХ (договор + чек/счёт) • Самовывоз Уфа / Нефтекамск или доставка СДЭК по всей России
+        </div>
+      </div>
+
+      <!-- INTERACTIVE HIVE CARD -->
+      <div class="hive-preview-card">
+        <div class="hpc-badge">Макет вашего улья № РБ-014</div>
+        <div class="hpc-visual">
+          <!-- Embedded SVG of EPPS Hive with dynamic nameplate -->
+          <svg viewBox="0 0 340 220" width="100%" height="205">
+            <!-- Ground & grass -->
+            <ellipse cx="170" cy="204" rx="135" ry="12" fill="#B7DFC2"/>
+            <!-- Stand legs -->
+            <rect x="95" y="182" width="14" height="22" rx="2" fill="#6D4C41"/>
+            <rect x="231" y="182" width="14" height="22" rx="2" fill="#6D4C41"/>
+            <rect x="85" y="176" width="170" height="8" rx="3" fill="#8D6E63"/>
+            <!-- Hive bottom board -->
+            <rect x="92" y="162" width="156" height="14" rx="3" fill="#2D6A4F"/>
+            <!-- Landing board -->
+            <polygon points="125,172 215,172 225,181 115,181" fill="#F4A261"/>
+            <rect x="135" y="165" width="70" height="6" rx="2" fill="#163828"/>
+            <!-- Main EPPS brood box -->
+            <rect x="96" y="102" width="148" height="60" rx="5" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+            <!-- Honey super -->
+            <rect x="96" y="62" width="148" height="38" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+            <!-- Dynamic Nameplate -->
+            <rect x="114" y="114" width="112" height="36" rx="5" fill="#4A2E14" stroke="#F59E0B" stroke-width="1.5"/>
+            <text x="170" y="128" text-anchor="middle" font-size="8.5" fill="#FCD34D" font-weight="bold">ИМЕННОЙ ЭКО-УЛЕЙ № РБ-014</text>
+            <text id="svgHiveName" x="170" y="143" text-anchor="middle" font-size="11.5" fill="#FFFFFF" font-weight="bold">Семья Ивановых</text>
+            <!-- Roof -->
+            <path d="M84 56 L256 56 L248 40 L92 40 Z" fill="#1F4E37" stroke="#163828" stroke-width="2"/>
+            <rect x="84" y="54" width="172" height="10" rx="3" fill="#2D6A4F"/>
+            <!-- Little bees -->
+            <circle cx="72" cy="88" r="3" fill="#D97706"/><circle cx="75" cy="88" r="2" fill="#1C2420"/>
+            <circle cx="272" cy="112" r="3" fill="#D97706"/><circle cx="275" cy="112" r="2" fill="#1C2420"/>
+            <circle cx="152" cy="186" r="2.5" fill="#D97706"/>
+            <circle cx="192" cy="184" r="2.5" fill="#D97706"/>
+          </svg>
+        </div>
+
+        <div class="nameplate-input-wrap">
+          <label for="hiveNameInput">Примерьте ваше имя или бренд на табличку улья:</label>
+          <input id="hiveNameInput" type="text" maxlength="22" value="Семья Ивановых" oninput="updateHiveName(this.value)" placeholder="Например: Семья Петровых или ООО Вектор" />
+        </div>
+
+        <div class="hpc-meta">
+          <div><strong>ЭППС</strong><span>тёплый улей без гниения</span></div>
+          <div><strong>1,2 Га</strong><span>вдали от пестицидов</span></div>
+          <div><strong>24/7</strong><span>камера + GSM-весы</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРОБЛЕМА (ЭКРАН 2) -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Почему выбирают личный улей</span>
+        <h2>3 скрытые проблемы обычного мёда с прилавка</h2>
+        <p class="sec-sub">Даже высокая цена на ярмарке не гарантирует чистоту продукта, если не знать технологию пасеки.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon ic-red">⚠</div>
+          <h3>До 60–80% фальсификата</h3>
+          <p>По данным проверок Роскачества, значительная часть мёда в рознице разбавлена сиропами, перегрета для жидкого вида или содержит чужую пыльцу. Домашняя проверка ложкой и йодом это уже не отличает.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon ic-red">🧪</div>
+          <h3>Химия в покупной вощине</h3>
+          <p>Вощина часто делается из перетопленного давальческого воска. В воске накапливаются остатки антибиотиков и химических полосок от клеща, которые затем переходят прямо в мёд.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon ic-red">⚙</div>
+          <h3>Потери в медогонке</h3>
+          <p>При раскрутке в металлической медогонке мёд активно смешивается с воздухом, окисляется и теряет часть летучих ферментов и аромата. А настоящий давленный мёд в продаже почти не встречается.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- УТП И 2 ФОРМАТА МЁДА (ЭКРАН 3) -->
+  <section id="formats">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Наш стандарт и форматы урожая</span>
+        <h2>Два редких формата живого безвощинного мёда</h2>
+        <p class="sec-sub">Пчёлы строят соты сами с нуля, а вы сами выбираете пропорцию: соты в вакууме, давленный мёд в стекле или оба сразу.</p>
+      </div>
+
+      <div class="formats-grid">
+        <div class="format-card">
+          <div style="text-align:center;">
+            <!-- SVG: Honeycomb in Vacuum Pouch -->
+            <svg viewBox="0 0 110 120" width="100" height="110">
+              <rect x="10" y="8" width="90" height="104" rx="10" fill="#E8F4FA" stroke="#7FB3D5" stroke-width="2.5"/>
+              <line x1="10" y1="20" x2="100" y2="20" stroke="#7FB3D5" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <rect x="22" y="30" width="66" height="68" rx="6" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+              <path d="M35 42 L45 36 L55 42 L55 54 L45 60 L35 54 Z" fill="#FDE68A" stroke="#D97706"/>
+              <path d="M55 42 L65 36 L75 42 L75 54 L65 60 L55 54 Z" fill="#FDE68A" stroke="#D97706"/>
+              <path d="M45 60 L55 54 L65 60 L65 72 L55 78 L45 72 Z" fill="#FEF3C7" stroke="#D97706"/>
+              <text x="55" y="15" text-anchor="middle" font-size="7.5" fill="#1D4ED8" font-weight="bold">ВАКУУМ 100%</text>
+            </svg>
+          </div>
+          <div>
+            <span class="format-badge">Формат №1 • Природная консервация</span>
+            <h3>Сотовый мёд в вакуумной упаковке</h3>
+            <p>Зрелые, полностью запечатанные пчёлами безвощинные соты нарезаются порционно и сразу герметично запаиваются в пищевой вакуум.</p>
+            <ul class="format-list">
+              <li>Сохраняет первозданный аромат и свойства улья годами — всегда в цене</li>
+              <li>Не течёт и не мнётся при пересылке СДЭК в любой регион</li>
+              <li>Белоснежный натуральный воск без следов чужой вощины</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="format-card">
+          <div style="text-align:center;">
+            <!-- SVG: Pressed Honey Jar -->
+            <svg viewBox="0 0 110 120" width="100" height="110">
+              <rect x="30" y="14" width="50" height="12" rx="4" fill="#1F4E37"/>
+              <rect x="20" y="26" width="70" height="82" rx="14" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
+              <rect x="26" y="42" width="58" height="44" rx="6" fill="#FFFDF5" stroke="#D97706" stroke-width="1.2"/>
+              <text x="55" y="57" text-anchor="middle" font-size="7.5" fill="#1F4E37" font-weight="bold">ДАВЛЕННЫЙ</text>
+              <text x="55" y="68" text-anchor="middle" font-size="7.5" fill="#B45309" font-weight="bold">БЕЗ МЕДОГОНКИ</text>
+              <text x="55" y="79" text-anchor="middle" font-size="6.5" fill="#57655D">Семья Ивановых</text>
+            </svg>
+          </div>
+          <div>
+            <span class="format-badge">Формат №2 • Холодный отжим</span>
+            <h3>Живой давленный мёд (без медогонки)</h3>
+            <p>Бережно отжимается холодным способом прямо из безвощинных сотов — без раскрутки в металлическом барабане и насыщения воздухом.</p>
+            <ul class="format-list">
+              <li>По ферментам и целебной силе равен сотовому мёду</li>
+              <li>Сохраняет всю природную пользу и микроэлементы сотового мёда, но без воска</li>
+              <li>Разливается в стекло с вашей персональной этикеткой</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- TWO FACTS BANNER -->
+      <div style="background:linear-gradient(135deg,#163828 0%,#1F4E37 100%); color:#fff; border-radius:20px; padding:24px 28px; margin-bottom:24px; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:22px; box-shadow:var(--shadow-md);">
+        <div style="display:flex; gap:14px; align-items:flex-start;">
+          <div style="width:42px; height:42px; border-radius:12px; background:rgba(245,158,11,0.2); border:1px solid rgba(252,211,77,0.45); color:#FCD34D; font-weight:800; font-size:18px; display:grid; place-items:center; flex-shrink:0;">1</div>
+          <div>
+            <strong style="display:block; font-size:16px; color:#FCD34D; margin-bottom:4px;">Сотовый мёд в вакуумной упаковке всегда в цене</strong>
+            <span style="font-size:14px; color:#D8F3DC; line-height:1.45; display:block;">Благодаря герметичному вакууму все природные ферменты, аромат и живые качества сот сохраняются годами без потери свойств — это ценный семейный запас, который не обесценивается со временем.</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:14px; align-items:flex-start;">
+          <div style="width:42px; height:42px; border-radius:12px; background:rgba(245,158,11,0.2); border:1px solid rgba(252,211,77,0.45); color:#FCD34D; font-weight:800; font-size:18px; display:grid; place-items:center; flex-shrink:0;">2</div>
+          <div>
+            <strong style="display:block; font-size:16px; color:#FCD34D; margin-bottom:4px;">В Древней Руси сотовый мёд был валютой</strong>
+            <span style="font-size:14px; color:#D8F3DC; line-height:1.45; display:block;">Запечатанные пчёлами соты ценились наравне с серебром и пушниной: ими расплачивались в торговле, платили подати и измеряли достаток дома — потому что подделать запечатанную соту невозможно.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon ic-green">🌿</div>
+          <h3>0% антибиотиков</h3>
+          <p>Для профилактики и оздоровления пчёл используем исключительно органические средства: муравьиную кислоту и натуральные эфирные масла.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon ic-green">🏡</div>
+          <h3>Тёплые ульи ЭППС + 1,2 Га</h3>
+          <p>Собственное производство ульев и рамок на своей стационарной земле вдали от обработанных пестицидами промышленных полей.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon ic-honey">🍯</div>
+          <h3>Именная упаковка и выбор пропорции</h3>
+          <p>Вы сами задаёте долю сотового мёда в вакууме и давленного мёда в стекле, а мы оформляем партию с вашими именными этикетками.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАК ЭТО РАБОТАЕТ (ЭКРАН 4) -->
+  <section id="how" class="bg-soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">От заявки до первой ложки</span>
+        <h2>4 простых шага в сезоне 2027 года</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">Шаг 1 • Фев–Апр</span>
+          <h3>Бронь и сертификат</h3>
+          <p>Выбираете тариф и имя для таблички. В день оплаты получаете именной PDF-сертификат и договор с КФХ.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Шаг 2 • Май</span>
+          <h3>Заселение улья</h3>
+          <p>Крепим именную табличку, заселяем здоровую семью пчёл в новый ЭППС-улей и присылаем вам личное видео.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Шаг 3 • Май–Авг</span>
+          <h3>Онлайн-наблюдение</h3>
+          <p>Следите за медосбором через камеры 24/7, графики контрольных GSM-весов и видеоотчёты. Можно приехать на экскурсию!</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">Шаг 4 • Сентябрь</span>
+          <h3>Сбор и доставка</h3>
+          <p>Пакуем сотовый мёд в вакуум и отжимаем давленный мёд в стекло с вашей этикеткой. Выдаём в РБ или шлём СДЭК по РФ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОНЛАЙН-ПАСЕКА (ЭКРАН 5) -->
+  <section id="online" class="iot-section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag" style="color:#FCD34D;">Прозрачность производства</span>
+        <h2>Видите пасеку и привесы улья в реальном времени</h2>
+        <p class="sec-sub">Так будет выглядеть доступ владельцев в канале мессенджера MAX и трансляциях с пасеки в мае–августе 2027 года.</p>
+      </div>
+
+      <div class="iot-grid">
+        <!-- Camera Mockup -->
+        <div class="iot-panel">
+          <div class="cam-header">
+            <strong id="camTitle">Камера №1 • Общий план пасеки (1,2 Га, Башкирия)</strong>
+            <span class="live-badge"><span class="live-dot"></span>LIVE 24/7</span>
+          </div>
+          <div class="cam-tabs">
+            <button class="cam-tab active" onclick="switchCam(1, this)">Общий план ульев</button>
+            <button class="cam-tab" onclick="switchCam(2, this)">Макро: прилётная доска</button>
+          </div>
+          <div id="camScreen" style="background:#0F291E; border-radius:14px; padding:14px; border:1px solid rgba(255,255,255,0.12);">
+            <svg id="camSvg1" viewBox="0 0 420 190" width="100%" height="185">
+              <rect width="420" height="190" rx="8" fill="#173828"/>
+              <rect y="120" width="420" height="70" fill="#214E37"/>
+              <!-- Trees silhouette -->
+              <circle cx="40" cy="70" r="38" fill="#122B1E"/><circle cx="90" cy="65" r="42" fill="#143223"/>
+              <circle cx="340" cy="68" r="40" fill="#122B1E"/><circle cx="390" cy="74" r="34" fill="#143223"/>
+              <!-- Row of numbered hives -->
+              <g transform="translate(38,95)">
+                <rect width="58" height="48" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+                <rect x="-4" y="-8" width="66" height="10" rx="2" fill="#1B4332"/>
+                <text x="29" y="28" text-anchor="middle" font-size="9" font-weight="bold" fill="#4A2E14">РБ-012</text>
+              </g>
+              <g transform="translate(128,95)">
+                <rect width="58" height="48" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+                <rect x="-4" y="-8" width="66" height="10" rx="2" fill="#1B4332"/>
+                <text x="29" y="28" text-anchor="middle" font-size="9" font-weight="bold" fill="#4A2E14">РБ-013</text>
+              </g>
+              <g transform="translate(218,95)">
+                <rect width="58" height="48" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>
+                <rect x="-4" y="-8" width="66" height="10" rx="2" fill="#D97706"/>
+                <text x="29" y="28" text-anchor="middle" font-size="9" font-weight="bold" fill="#9A4E02">РБ-014 ★</text>
+              </g>
+              <g transform="translate(308,95)">
+                <rect width="58" height="48" rx="4" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+                <rect x="-4" y="-8" width="66" height="10" rx="2" fill="#1B4332"/>
+                <text x="29" y="28" text-anchor="middle" font-size="9" font-weight="bold" fill="#4A2E14">РБ-015</text>
+              </g>
+              <text x="14" y="176" font-size="10" fill="#A7F3D0">Июль • Липовый взяток • Солнечная 4G-камера • t +25°C</text>
+            </svg>
+            <svg id="camSvg2" viewBox="0 0 420 190" width="100%" height="185" style="display:none;">
+              <rect width="420" height="190" rx="8" fill="#2A1D12"/>
+              <rect x="30" y="20" width="360" height="90" rx="6" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+              <rect x="80" y="92" width="260" height="16" fill="#1B4332"/>
+              <polygon points="60,110 360,110 390,165 30,165" fill="#E9A258"/>
+              <!-- Bees returning with pollen -->
+              <circle cx="140" cy="134" r="5" fill="#1C2420"/><circle cx="146" cy="134" r="4" fill="#F59E0B"/>
+              <circle cx="215" cy="126" r="5" fill="#1C2420"/><circle cx="221" cy="126" r="4" fill="#F59E0B"/>
+              <circle cx="275" cy="142" r="5" fill="#1C2420"/><circle cx="281" cy="142" r="4" fill="#F59E0B"/>
+              <circle cx="170" cy="70" r="4" fill="#1C2420"/><circle cx="175" cy="70" r="3" fill="#F59E0B"/>
+              <text x="14" y="180" font-size="10" fill="#FDE68A">Макро-объектив • Лёток улья № РБ-014 • Активный лёт пчёл в улей</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- GSM Scales Mockup -->
+        <div class="iot-panel">
+          <div class="cam-header">
+            <strong>Контрольные GSM-весы пасеки • График привеса</strong>
+            <span style="color:#FCD34D; font-weight:600;">Сезонный взяток</span>
+          </div>
+          <div style="background:#0F291E; border-radius:14px; padding:14px; border:1px solid rgba(255,255,255,0.12);">
+            <svg viewBox="0 0 380 135" width="100%" height="130">
+              <line x1="30" y1="110" x2="365" y2="110" stroke="rgba(255,255,255,0.2)"/>
+              <line x1="30" y1="75" x2="365" y2="75" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3"/>
+              <line x1="30" y1="40" x2="365" y2="40" stroke="rgba(255,255,255,0.1)" stroke-dasharray="3 3"/>
+              <polyline fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"
+                points="35,104 90,98 145,88 200,66 255,40 310,24 355,18"/>
+              <polygon fill="rgba(245,158,11,0.18)"
+                points="35,104 90,98 145,88 200,66 255,40 310,24 355,18 355,110 35,110"/>
+              <circle cx="255" cy="40" r="4.5" fill="#FCD34D"/>
+              <circle cx="355" cy="18" r="5" fill="#FCD34D"/>
+              <text x="35" y="125" font-size="9" fill="#A7F3D0">Май</text>
+              <text x="135" y="125" font-size="9" fill="#A7F3D0">Июнь</text>
+              <text x="242" y="125" font-size="9" fill="#FCD34D" font-weight="bold">Июль (Липа!)</text>
+              <text x="332" y="125" font-size="9" fill="#A7F3D0">Авг</text>
+            </svg>
+          </div>
+          <div class="weight-stats">
+            <div class="ws-box"><strong>+2,5 кг</strong><span>привес за сутки на липе</span></div>
+            <div class="ws-box"><strong>68,4 кг</strong><span>вес контрольного улья</span></div>
+            <div class="ws-box"><strong>2–3 раза</strong><span>видео-кружочки в нед.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТАРИФЫ (ЭКРАН 6) -->
+  <section id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Сезон 2027 • Лимит 1-й волны: 30 ульев</span>
+        <h2>Выберите формат участия в программе</h2>
+        <p class="sec-sub">В первый год вы полностью окупаете запуск нового улья, а со второго года продление участия стоит на 20–33% дешевле.</p>
+      </div>
+
+      <div class="pricing-toggle-wrap">
+        <div class="toggle-pill">
+          <button class="toggle-btn active" id="btnYear1" onclick="setPriceYear(1)">1-й год (запуск улья)</button>
+          <button class="toggle-btn" id="btnYear2" onclick="setPriceYear(2)">2-й год (продление)</button>
+        </div>
+        <span style="font-size:13px; color:var(--muted);" id="yearHint">Включены изготовление именного ЭППС-улья, шильда и пчелопакет</span>
+      </div>
+
+      <div class="grid-3">
+        <!-- TARIFF 1 -->
+        <div class="price-card">
+          <div>
+            <h3>«Доля 1/3 улья»</h3>
+            <div class="price-val" data-y1="14 000 ₽" data-y2="11 000 ₽">14 000 ₽</div>
+            <div class="price-sub">в год • чтобы попробовать чистый мёд</div>
+            <div style="font-size:12.5px; font-weight:600; color:var(--green-mid); background:var(--green-soft); padding:6px 10px; border-radius:8px; margin-bottom:12px;">Можно поэтапно: бронь 3 000 ₽ сейчас → остаток в мае</div>
+            <ul class="price-features">
+              <li><strong>4,5 кг</strong> продукции: безвощинный сотовый мёд в вакууме и/или живой давленный мёд без медогонки</li>
+              <li>Закрепление 1/3 доли в именном улье</li>
+              <li>Именной электронный сертификат</li>
+              <li>Доступ в закрытый канал пасеки в MAX (видео, фото, GSM-весы)</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline" onclick="openModal('Доля 1/3 улья (14 000 ₽)', 'booking3')">Забронировать долю</button>
+        </div>
+
+        <!-- TARIFF 2 -->
+        <div class="price-card featured">
+          <span class="popular-tag">Хит для семьи и в подарок</span>
+          <div>
+            <h3>«Персональный ЭКО-улей»</h3>
+            <div class="price-val" data-y1="36 000 ₽" data-y2="24 000 ₽">36 000 ₽</div>
+            <div class="price-sub">в год • собственный улей под ключ</div>
+            <div style="font-size:12.5px; font-weight:600; color:#9A4E02; background:#FEF3C7; padding:6px 10px; border-radius:8px; margin-bottom:12px;">Можно поэтапно: бронь 5 000 ₽ сейчас → остаток в мае</div>
+            <ul class="price-features">
+              <li><strong>13 кг</strong> продукции: безвощинный сотовый мёд в вакуумной упаковке и живой давленный мёд (без медогонки) в выбранной вами пропорции</li>
+              <li>Целый именной ЭППС-улей с вашей табличкой</li>
+              <li>Индивидуальные этикетки с вашим именем/поздравлением</li>
+              <li>Доступ к камерам 24/7 + персональное видео заселения</li>
+              <li>Приглашение на день открытой пасеки и экскурсию</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" onclick="openModal('Персональный ЭКО-улей (36 000 ₽)', 'booking5')">Забронировать за 5 000 ₽</button>
+        </div>
+
+        <!-- TARIFF 3 -->
+        <div class="price-card">
+          <div>
+            <h3>«Корпоративный B2B»</h3>
+            <div class="price-val" data-y1="65 000 ₽" data-y2="45 000 ₽">65 000 ₽</div>
+            <div class="price-sub">в год • ESG-подарки партнёрам и команде</div>
+            <div style="font-size:12.5px; font-weight:600; color:var(--green-mid); background:var(--green-soft); padding:6px 10px; border-radius:8px; margin-bottom:12px;">Договор КФХ • бронь 5 000 ₽ или оплата по счёту с УПД</div>
+            <ul class="price-features">
+              <li><strong>20 кг</strong> мёда в подарочных баночках (давленный мёд) или порциях сотового в вакууме (40–80 шт.)</li>
+              <li>Брендирование улья логотипом компании</li>
+              <li>Персональный дизайн корпоративных этикеток</li>
+              <li>Контент с пасеки для ваших соцсетей и HR-бренда</li>
+              <li>Оплата по счёту КФХ и закрывающие документы (УПД)</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline" onclick="openModal('Корпоративный B2B (65 000 ₽)', 'b2b')">Запросить счёт B2B</button>
+        </div>
+      </div>
+
+      <!-- БАННЕР ПОЭТАПНОЙ ОПЛАТЫ И БРОНИ ЗА 5 000 ₽ -->
+      <div style="margin-top:26px; background:linear-gradient(135deg,#FFF8E6,#FFFFFF); border:2px solid var(--honey); border-radius:20px; padding:22px 26px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; box-shadow:var(--shadow);">
+        <div style="max-width:680px;">
+          <div style="display:inline-block; background:var(--honey); color:#fff; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:4px 10px; border-radius:999px; margin-bottom:8px;">Безопасный старт сезона 2027</div>
+          <h3 style="color:var(--green-dark); font-size:20px; margin-bottom:6px;">Не нужно платить всю сумму сразу: бронь места — 5 000 ₽</h3>
+          <p style="font-size:14.5px; color:var(--muted); margin:0;">
+            При бронировании вы вносите только <strong>5 000 ₽</strong> (для доли 1/3 — <strong>3 000 ₽</strong>): мы фиксируем за вами цену, изготавливаем корпус из ЭППС и вашу именную табличку. Остаток суммы по договору КФХ вы переводите <strong>в мае 2027 года</strong> — только после того, как получите персональное видео вашего улья с установленной табличкой и заселённой пчелосемьёй.
+          </p>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('Персональный ЭКО-улей (36 000 ₽)', 'booking5')">Забронировать место за 5 000 ₽</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ГАРАНТИИ (ЭКРАН 7) -->
+  <section class="bg-soft">
+    <div class="container">
+      <div class="guarantee-box">
+        <div>
+          <span class="sec-tag">Защита от плохой погоды</span>
+          <h2>Страховой резерв +25% ульев: вы получите урожай даже в засуху</h2>
+          <p style="color:var(--muted); margin-top:10px;">
+            Погода бывает непредсказуемой: в засушливый год обычный улей собирает меньше мёда. Чтобы вы никогда не остались без продукта, на каждые <strong>4 клиентских улья</strong> мы держим на пасеке <strong>1 резервный улей</strong>.
+          </p>
+          <p style="color:var(--muted); margin-top:10px;">
+            Если конкретная семья ослабла или год выдался тяжёлым, обязательства закрываются из страхового фонда пасеки — в том же качестве (без вощины, в вакууме и давленным мёдом) и строго в срок до 15 октября.
+          </p>
+        </div>
+        <div>
+          <div class="hive-dots">
+            <div class="hd hd-client">Улей<br>#1</div>
+            <div class="hd hd-client">Улей<br>#2</div>
+            <div class="hd hd-client">Улей<br>#3</div>
+            <div class="hd hd-client">Улей<br>#4</div>
+            <div class="hd hd-reserve">Резерв<br>+1</div>
+          </div>
+          <p style="text-align:center; font-size:12.5px; color:var(--muted); margin-top:12px;">
+            Формула надёжности пасеки КФХ: 4 клиентских + 1 страховой улей
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- О ПАСЕКЕ И КФХ (ЭКРАН 8) -->
+  <section>
+    <div class="container about-grid">
+      <div>
+        <span class="sec-tag">Кто за этим стоит</span>
+        <h2>Живая семейная пасека КФХ в Башкортостане, идея с 2019 года</h2>
+        <p style="color:var(--muted); margin-bottom:14px;">
+          Мы начали разрабатывать программу «Персональный улей» ещё в 2019 году, чтобы дать семьям и компаниям доступ к по-настоящему чистому башкирскому мёду без фальсификата и химии.
+        </p>
+        <p style="color:var(--muted);">
+          Мы не перекупаем чужой мёд и не кочуем вдоль трасс: у нас собственная земля 1,2 Га, своя мастерская по производству тёплых ЭППС-ульев и рамок, официальный статус КФХ и жёсткий стандарт — без вощины, без антибиотиков, только вакуумная упаковка сот и живой давленный мёд.
+        </p>
+      </div>
+      <div class="kfh-stats">
+        <div class="ks-item"><strong>1,2 Га</strong><span>собственная стационарная земля вдали от полей</span></div>
+        <div class="ks-item"><strong>с 2019 г.</strong><span>методика программы «Персональный улей»</span></div>
+        <div class="ks-item"><strong>0% химии</strong><span>только муравьиная кислота и эфирные масла</span></div>
+        <div class="ks-item"><strong>КФХ</strong><span>официальный договор, СБП, безнал и УПД</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (ЭКРАН 9) -->
+  <section id="faq" class="bg-soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag">Ответы на частые вопросы</span>
+        <h2>Всё, что важно знать перед бронью</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Чем давленный мёд отличается от обычного мёда из медогонки?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            В обычной центробежной медогонке струи мёда с силой бьются о металлический барабан и активно насыщаются кислородом, теряя часть летучих ферментов и ароматов. Давленный мёд мы получаем холодным отжимом прямо из безвощинных сотов: по составу, микроэлементам и целебной силе он полностью аналогичен сотовому мёду, но без воска — удобно есть ложкой.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Зачем упаковывать сотовый мёд в вакуумную упаковку?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            Безвощинные соты очень нежные. Пищевая вакуумная упаковка фиксирует кусок сот, полностью защищает его от влаги, пыли и посторонних запахов, исключает протекание при доставке СДЭК в любой город РФ и консервирует первозданные свойства сотового мёда на десятилетия.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Почему так важен отказ от вощины и антибиотиков?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            Покупная вощина часто производится из перетопленного воска с разных пасек и накапливает жирорастворимые ветпрепараты. У нас пчёлы строят соты с нуля сами, а профилактика от клеща ведётся только муравьиной кислотой и натуральными эфирными маслами — ни воск, ни мёд не контактируют с синтетикой.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Можно ли купить улей в подарок прямо сейчас, зимой?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            Да! В день оформления вы получаете красочный именной сертификат (PDF для печати или отправки получателю). Весной мы нанесём имя получателя на табличку улья и пришлём ему видеоотчёт о заселении пчёл.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Обязательно ли оплачивать всю сумму сразу или можно сначала забронировать место?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            Можно выбрать удобный вариант: оплатить сразу (и получить именной сертификат в тот же день) либо внести только бронь места — <strong>5 000 ₽</strong> за целый улей (или <strong>3 000 ₽</strong> за долю 1/3). Остаток суммы переводится в мае 2027 года после того, как вы увидите на видео свой готовый улей, именную табличку и заселение пчёл.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span>Как доставляется мёд в другие города (Москва, Екатеринбург, Казань, СПб)?</span>
+            <span class="plus">+</span>
+          </button>
+          <div class="faq-a">
+            В Нефтекамске и Уфе доступна бесплатная выдача на точках самовывоза. В остальные регионы России отправляем надёжно упакованные наборы через СДЭК или Почту России — соты в вакууме и давленный мёд в плотной таре отлично переносят дорогу.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#fff; font-size:15px;">КФХ «Персональный ЭКО-улей» • Республика Башкортостан</strong><br />
+        <span>ИНН [____________] • ОГРНИП [______________] • Земля пасеки: 1,2 Га</span>
+      </div>
+      <div style="text-align:right;">
+        <span>Бронь и вопросы на сезон 2027</span><br />
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="openModal('Персональный ЭКО-улей (36 000 ₽)')">Оставить заявку</button>
+          <a id="footerMaxLink" href="https://max.ru/u/f9LHodD0cOJbrXJzCAsLP5UmPGKaJ1_fnhtBYBUJ0d7KjRCVyFuU43qAPYY" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="border-color:#52B788; color:#163828;">MAX</a>
+          <a id="footerTgLink" href="https://t.me/AiratNikiforov" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="border-color:#52B788; color:#163828;">Telegram</a>
+          <a id="footerWaLink" href="https://wa.me/79174971726" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="border-color:#52B788; color:#163828;">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL BOOKING -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h3 style="color:var(--green-dark); font-size:19px; margin-bottom:4px; padding-right:24px;">Бронирование на сезон 2027</h3>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">Заполните параметры и выберите мессенджер для отправки заявки:</p>
+      <form onsubmit="submitToMessenger(event)">
+        <div class="form-field">
+          <label>Выбранный тариф</label>
+          <select id="modalTariff">
+            <option>Доля 1/3 улья (14 000 ₽)</option>
+            <option selected>Персональный ЭКО-улей (36 000 ₽)</option>
+            <option>Корпоративный B2B (65 000 ₽)</option>
+            <option>Подарочный сертификат — Персональный ЭКО-улей</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Вариант оплаты</label>
+          <select id="modalPayment">
+            <option value="booking5" selected>Бронь места за 5 000 ₽ сейчас (остаток в мае после видеоотчёта)</option>
+            <option value="booking3">Бронь доли 1/3 за 3 000 ₽ сейчас (остаток в мае)</option>
+            <option value="full">Полная оплата 100% сейчас (сертификат сразу)</option>
+            <option value="b2b">По счёту КФХ для юрлица / ИП (договор + УПД)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Имя для таблички на улей / сертификат</label>
+          <input type="text" id="modalHiveName" value="Семья Ивановых" required />
+        </div>
+        <div class="form-field">
+          <label>Ваш телефон и город (для расчёта выдачи/СДЭК)</label>
+          <input type="text" id="modalContact" placeholder="+7 (9__) ___-__-__, г. Уфа" required />
+        </div>
+        <div class="form-field">
+          <label>Предпочтительный формат урожая</label>
+          <select id="modalFormat">
+            <option>50% сотовый в вакууме + 50% давленный мёд</option>
+            <option>70% сотовый в вакууме + 30% давленный мёд</option>
+            <option>Только безвощинный сотовый мёд в вакууме</option>
+            <option>Только живой давленный мёд в стекле</option>
+          </select>
+        </div>
+        <div style="font-size:12.5px; font-weight:600; color:var(--green-dark); margin:10px 0 6px;">Отправить заявку через:</div>
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#5B5CE6,#3A3BC9); box-shadow:0 4px 12px rgba(91,92,230,0.28); padding:11px 8px;" onclick="sendVia('max')">MAX</button>
+          <button type="button" class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#229ED9,#1682B5); box-shadow:0 4px 12px rgba(34,158,217,0.28); padding:11px 8px;" onclick="sendVia('tg')">Telegram</button>
+          <button type="button" class="btn btn-primary btn-sm" style="background:linear-gradient(135deg,#25D366,#128C7E); box-shadow:0 4px 12px rgba(37,211,102,0.28); padding:11px 8px;" onclick="sendVia('wa')">WhatsApp</button>
+        </div>
+        <div class="success-banner" id="demoSuccess">
+          <strong id="successTitle">Заявка готова!</strong> <span id="successHint"></span>
+          <div id="previewMsg" style="background:#fff; border:1px solid #CFD8D1; border-radius:8px; padding:8px 10px; margin:8px 0; font-size:12.5px; white-space:pre-line; color:#1C2420;"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a id="directOpenLink" href="https://t.me/AiratNikiforov" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Открыть чат</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyOrderText()">Скопировать текст</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // НАСТРОЙКИ КОНТАКТОВ
+    // =========================================================================
+    const CONTACT_CONFIG = {
+      telegramUsername: 'AiratNikiforov',
+      whatsappPhone: '79174971726',
+      maxProfileUrl: 'https://max.ru/u/f9LHodD0cOJbrXJzCAsLP5UmPGKaJ1_fnhtBYBUJ0d7KjRCVyFuU43qAPYY'
+    };
+
+    function buildMsgUrl(channel, text) {
+      const encoded = encodeURIComponent(text);
+      if (channel === 'max') {
+        return CONTACT_CONFIG.maxProfileUrl;
+      }
+      if (channel === 'tg') {
+        return `https://t.me/${CONTACT_CONFIG.telegramUsername}?text=${encoded}`;
+      }
+      return `https://wa.me/${CONTACT_CONFIG.whatsappPhone}?text=${encoded}`;
+    }
+
+    // Инициализация ссылок в футере
+    (function initFooterLinks() {
+      const hello = 'Здравствуйте! Хочу задать вопрос по программе «Персональный ЭКО-улей» на сезон 2027.';
+      const mx = document.getElementById('footerMaxLink');
+      const tg = document.getElementById('footerTgLink');
+      const wa = document.getElementById('footerWaLink');
+      if (mx) mx.href = buildMsgUrl('max', hello);
+      if (tg) tg.href = buildMsgUrl('tg', hello);
+      if (wa) wa.href = buildMsgUrl('wa', hello);
+    })();
+
+    function updateHiveName(val) {
+      const clean = val.trim() || 'Ваше имя здесь';
+      document.getElementById('svgHiveName').textContent = clean;
+      document.getElementById('modalHiveName').value = clean;
+    }
+
+    function switchCam(num, btn) {
+      document.querySelectorAll('.cam-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (num === 1) {
+        document.getElementById('camSvg1').style.display = 'block';
+        document.getElementById('camSvg2').style.display = 'none';
+        document.getElementById('camTitle').textContent = 'Камера №1 • Общий план пасеки (1,2 Га, Башкирия)';
+      } else {
+        document.getElementById('camSvg1').style.display = 'none';
+        document.getElementById('camSvg2').style.display = 'block';
+        document.getElementById('camTitle').textContent = 'Камера №2 • Макро-съёмка прилётной доски улья № РБ-014';
+      }
+    }
+
+    function setPriceYear(yr) {
+      document.getElementById('btnYear1').classList.toggle('active', yr === 1);
+      document.getElementById('btnYear2').classList.toggle('active', yr === 2);
+      document.querySelectorAll('.price-val').forEach(el => {
+        el.textContent = yr === 1 ? el.dataset.y1 : el.dataset.y2;
+      });
+      document.getElementById('yearHint').textContent = yr === 1
+        ? 'Включены изготовление именного ЭППС-улья, шильда и пчелопакет'
+        : 'Цена продления со 2-го сезона (улей и семья уже на пасеке)';
+    }
+
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle('open');
+    }
+
+    function openModal(tariff, paymentPreset) {
+      const sel = document.getElementById('modalTariff');
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text === tariff) {
+          sel.selectedIndex = i;
+          break;
+        }
+      }
+      const paySel = document.getElementById('modalPayment');
+      if (paySel && paymentPreset) {
+        paySel.value = paymentPreset;
+      } else if (paySel) {
+        paySel.value = 'booking5';
+      }
+      document.getElementById('demoSuccess').style.display = 'none';
+      document.getElementById('modalBackdrop').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('show');
+    }
+
+    function composeOrderText() {
+      const tariff = document.getElementById('modalTariff').value;
+      const paymentSel = document.getElementById('modalPayment');
+      const payment = paymentSel ? paymentSel.options[paymentSel.selectedIndex].text : 'Бронь места за 5 000 ₽';
+      const hiveName = document.getElementById('modalHiveName').value.trim() || 'Не указано';
+      const contact = document.getElementById('modalContact').value.trim() || 'Не указано';
+      const format = document.getElementById('modalFormat').value;
+      return [
+        'Здравствуйте! Хочу забронировать участие в программе «Персональный ЭКО-улей» (сезон 2027):',
+        `• Тариф: ${tariff}`,
+        `• Вариант оплаты: ${payment}`,
+        `• Имя для таблички / сертификата: ${hiveName}`,
+        `• Формат урожая: ${format}`,
+        `• Телефон и город: ${contact}`
+      ].join('\n');
+    }
+
+    function sendVia(channel) {
+      const text = composeOrderText();
+      const url = buildMsgUrl(channel, text);
+      document.getElementById('previewMsg').textContent = text;
+      const openLink = document.getElementById('directOpenLink');
+      openLink.href = url;
+      if (channel === 'max') {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        document.getElementById('successTitle').textContent = 'Текст заявки скопирован!';
+        document.getElementById('successHint').textContent = 'Откройте чат MAX и просто нажмите «Вставить».';
+        openLink.textContent = 'Открыть чат в MAX';
+      } else if (channel === 'tg') {
+        document.getElementById('successTitle').textContent = 'Заявка готова!';
+        document.getElementById('successHint').textContent = 'Если Telegram не открылся автоматически, нажмите ниже:';
+        openLink.textContent = 'Открыть Telegram (@AiratNikiforov)';
+      } else {
+        document.getElementById('successTitle').textContent = 'Заявка готова!';
+        document.getElementById('successHint').textContent = 'Если WhatsApp не открылся автоматически, нажмите ниже:';
+        openLink.textContent = 'Открыть WhatsApp';
+      }
+      document.getElementById('demoSuccess').style.display = 'block';
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function submitToMessenger(e) {
+      e.preventDefault();
+      sendVia('tg');
+    }
+
+    function copyOrderText() {
+      const text = document.getElementById('previewMsg').textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => alert('Текст заявки скопирован!'));
+      }
+    }
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e8611079ba90fd',t:'MTc5ODAzOTUyOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e8611079ba90fd',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
